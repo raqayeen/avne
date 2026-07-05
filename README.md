@@ -1,6 +1,7 @@
 # AVNE
 A Visual Novel Engine made entirely in x64 assembly.
 Only linux is supported, as it uses linux specific system calls.
+![showcase](docs/showcase.png)
 
 ## Building
 `fasm vne.asm`
@@ -13,7 +14,7 @@ Make sure you have the `main.avne` file in the working directory where you are r
 ## Features
 Reads in `main.avne` file and displays it line by line.
 
-If a new line '\n' is preceded by a backslash '\', it's still considered the same line, allowing for ascii art to be displayed.
+If a new line '\n' is preceded by a backslash '\\', it's still considered the same line, allowing for ascii art to be displayed.
 
 Sources:
 - [FASM Manual](https://flatassembler.net/docs.php?article=manual)
