@@ -16,6 +16,7 @@ EXIT_CODE equ 0
 EXIT_CODE_FAILED_TO_READ_FILE equ 1
 BUFFER_SIZE equ 2048
 NEW_LINE_CHAR equ 10
+BACKSLASH_CHAR equ "\"
 
 _start:
     ; NOTE: We open and read the instruction file
@@ -64,10 +65,16 @@ game_loop:
     cmp rax, qword [file_end]       ; file_start == file_end => we reached eof
     je .found_eof
 .find_nl:
-    cmp byte [rax], NEW_LINE_CHAR   ; file_start == '\n' => we found a new line
+    cmp byte [rax], NEW_LINE_CHAR   ; file_start == '\n' => found a new line
     je .found_nl
+.find_backslash:
+    cmp byte [rax], BACKSLASH_CHAR  ; file_start == '\\' => found a backslash
+    je .found_backslash
 
     inc rax
+    jmp .find_eof
+.found_backslash:
+    add rax, 2
     jmp .find_eof
 
 .found_nl:
